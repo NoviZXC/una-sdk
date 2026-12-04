@@ -42,6 +42,7 @@ namespace SDK::Sensor
         HEART_RATE_METRICS   = HEART_RATE_METRICS_DAILY, /// Legacy alias of HEART_RATE_METRICS_DAILY.
         HEART_RATE_EX        = 0x00000043, ///< Opt-in multi-source HR: arbitrated + source + raw optical + raw external. 7 fields.
         RR_INTERVAL          = 0x00000044, ///< Experimental, no producer yet. Opt-in beat-to-beat R-R interval (ms), one per frame. 3 fields.
+        HEART_RATE_VARIABILITY = 0x00000048, ///< Test builds only, not an assigned number. One finished HRV window from the optical sensor: RMSSD, SDNN, mean R-R (ms), % beats kept, valid. 5 fields.
         /** @} */
 
         /** @name Pedometer

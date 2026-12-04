@@ -25,6 +25,7 @@ All available sensor types are defined in [`SDK::Sensor::Type`](../Libs/Header/S
 | Cardio | HEART_RATE | 0x41 | Current heart rate (bpm) | Yes | BPM (float), TRUST_LEVEL (float) - 2 |
 | Cardio | HEART_RATE_METRICS | 0x42 | Aggregated metrics (AHR, RHR) | Yes | AHR (float bpm), RHR (float bpm) - 2 |
 | Cardio | RR_INTERVAL | 0x44 | Beat-to-beat R-R interval (experimental, no producer yet) | Yes | RR_MS (float ms), SOURCE (u32), FLAGS (u32) - 3 |
+| Cardio | HEART_RATE_VARIABILITY | 0x48 | One 3-minute HRV window (test builds only, not an assigned number) | Yes | RMSSD, SDNN, MEAN_RR (float ms), KEPT_PCT (float %), VALID (u32) - 5 |
 | Pedometer | STEP_DETECTOR | 0x50 | Step event | Yes | STEP_DETECTED (u32=1) - 1 |
 | Pedometer | STEP_COUNTER | 0x51 | Step count since reboot | Yes | STEP_COUNT (u32) - 1 |
 | Pedometer | FLOOR_COUNTER | 0x60 | Floor counter | Yes | FLOORS_UP (i32), FLOORS_DOWN (i32) - 2 |
@@ -338,6 +339,22 @@ behind a source.
 **Parser**: `SDK::SensorDataParser::Activity`
 
 **Fields**: DURATION (u32 ms)
+
+### HEART_RATE_VARIABILITY (0x48, test builds only)
+
+**Parser**: `SDK::SensorDataParser::HeartRateVariability`
+
+While a consumer holds this sensor, the optical sensor runs its beat-to-beat profile instead of the heart-rate one, so heart rate from the wrist is not measured at the same time; the kernel only switches when no one is consuming HEART_RATE. One sample is published for each 3-minute window while the sensor is held; disconnecting drops a window cut short. Windows spoiled by movement or poor contact come back with VALID = 0.
+
+**Fields**:
+
+| Index | Name | Type | Unit |
+|-------|------|------|------|
+| 0 | RMSSD | float | ms |
+| 1 | SDNN | float | ms |
+| 2 | MEAN_RR | float | ms |
+| 3 | KEPT_PCT | float | % |
+| 4 | VALID | u32 | 0/1 |
 
 ### SPO2 (0xF1)
 
